@@ -14,7 +14,7 @@ A Moroccan AI-powered fitness and nutrition coach built with React Native and Ex
 ## 🛠 Tech Stack
 
 - **Framework**: Expo SDK 54+ with React Native 0.81+
-- **Language**: JavaScript
+- **Language**: TypeScript
 - **Navigation**: expo-router (file-based routing)
 - **State Management**: Zustand
 - **Data Fetching**: @tanstack/react-query

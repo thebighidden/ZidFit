@@ -1,7 +1,8 @@
+import React from 'react';
 import { View } from 'react-native';
 import { Tabs } from 'expo-router';
 
-export default function TabLayout() {
+export default function TabLayout(): React.JSX.Element {
   return (
     <View style={{ flex: 1 }}>
       <Tabs

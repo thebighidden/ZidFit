@@ -1,8 +1,15 @@
+import { WorkoutPlan, MealPlan } from '../types';
+
 const OPENAI_API_KEY = process.env.EXPO_PUBLIC_OPENAI_API_KEY;
 const OPENAI_BASE_URL = 'https://api.openai.com/v1';
 
+interface OpenAIMessage {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+}
+
 // Validate JSON schema for workout plans
-const validateWorkoutPlan = (data) => {
+const validateWorkoutPlan = (data: any): data is Omit<WorkoutPlan, 'id' | 'createdAt'> => {
   return data && 
     Array.isArray(data.days) && 
     data.days.length > 0 &&
@@ -10,7 +17,7 @@ const validateWorkoutPlan = (data) => {
 };
 
 // Validate JSON schema for meal plans
-const validateMealPlan = (data) => {
+const validateMealPlan = (data: any): data is Omit<MealPlan, 'id' | 'createdAt'> => {
   return data && 
     Array.isArray(data.meals) && 
     data.meals.length > 0 &&
@@ -18,7 +25,7 @@ const validateMealPlan = (data) => {
 };
 
 // Repair JSON by asking OpenAI to fix it
-const repairJSON = async (brokenJSON) => {
+const repairJSON = async (brokenJSON: string): Promise<any> => {
   try {
     const response = await fetch(`${OPENAI_BASE_URL}/chat/completions`, {
       method: 'POST',
@@ -43,7 +50,11 @@ const repairJSON = async (brokenJSON) => {
   }
 };
 
-export const generateWorkoutPlan = async (level, days, goal) => {
+export const generateWorkoutPlan = async (
+  level: string,
+  days: string,
+  goal: string
+): Promise<Omit<WorkoutPlan, 'id' | 'createdAt'>> => {
   try {
     const response = await fetch(`${OPENAI_BASE_URL}/chat/completions`, {
       method: 'POST',
@@ -93,7 +104,10 @@ export const generateWorkoutPlan = async (level, days, goal) => {
   }
 };
 
-export const generateMealPlan = async (calories, proteinTarget) => {
+export const generateMealPlan = async (
+  calories: string,
+  proteinTarget: string
+): Promise<Omit<MealPlan, 'id' | 'createdAt'>> => {
   try {
     const response = await fetch(`${OPENAI_BASE_URL}/chat/completions`, {
       method: 'POST',
@@ -140,7 +154,7 @@ export const generateMealPlan = async (calories, proteinTarget) => {
   }
 };
 
-export const coachChat = async function* (messages) {
+export const coachChat = async function* (messages: OpenAIMessage[]): AsyncGenerator<string, void, unknown> {
   try {
     const response = await fetch(`${OPENAI_BASE_URL}/chat/completions`, {
       method: 'POST',

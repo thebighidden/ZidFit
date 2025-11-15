@@ -1,11 +1,12 @@
+import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
-export default function CoachScreen() {
+export default function ProfileScreen(): React.JSX.Element {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>AI Coach</Text>
-        <Text style={styles.subtitle}>المدرب الذكي 🤖</Text>
+        <Text style={styles.title}>Profile</Text>
+        <Text style={styles.subtitle}>الملف الشخصي</Text>
       </View>
     </View>
   );

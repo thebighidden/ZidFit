@@ -8,4 +8,6 @@ export const slogans = {
   chatError: 'سمح ليا، ما فهمتش السؤال، عاود جرب 🔁',
   loading: 'كايتحمل...',
   success: 'تم بنجاح ✅',
-};
+} as const;
+
+export type Slogans = typeof slogans;

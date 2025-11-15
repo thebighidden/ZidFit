@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, StatusBar, Platform } from 'react-native';
 import { router } from 'expo-router';
 
-const HomeScreen = React.memo(() => {
+const HomeScreen: React.FC = React.memo(() => {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#161819" />

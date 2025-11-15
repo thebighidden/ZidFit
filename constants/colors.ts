@@ -7,4 +7,6 @@ export const colors = {
   error: '#FF6B6B',
   warning: '#FFD93D',
   gray: '#8E8E93',
-};
+} as const;
+
+export type Colors = typeof colors;

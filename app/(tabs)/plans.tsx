@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, StatusBar, Platform } from 'react-native';
 
-const PlansScreen = React.memo(() => {
+const PlansScreen: React.FC = React.memo(() => {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#161819" />
